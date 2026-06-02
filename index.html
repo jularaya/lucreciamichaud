@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Clínica Estética Lucrecia Michaud · Vitacura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --sage:#7e8954;
+    --sage-deep:#5f6a3d;
+    --green-deep:#2f3a23;
+    --green-darker:#222a18;
+    --white-warm:#fcfcfc;
+    --cream:#f3efe6;
+    --cream-deep:#ebe5d6;
+    --charcoal:#383838;
+    --charcoal-soft:#5a5a56;
+    --orange:#c96a3a;
+    --orange-soft:#d98a5d;
+    --line:rgba(56,56,56,.12);
+    --shadow-soft:0 18px 50px -24px rgba(47,58,35,.35);
+    --shadow-lift:0 32px 70px -28px rgba(47,58,35,.45);
+    --display:'Montserrat',-apple-system,sans-serif;
+    --serif:'Cormorant Garamond',Georgia,serif;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--display);
+    background:var(--white-warm);
+    color:var(--charcoal);
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{width:min(1240px,92vw);margin:0 auto;}
+
+  /* ---------- shared type ---------- */
+  .eyebrow{
+    font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;
+    font-weight:600;color:var(--sage-deep);display:inline-flex;align-items:center;gap:.7em;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--orange);display:inline-block;}
+  .eyebrow.center::after{content:"";width:26px;height:1px;background:var(--orange);display:inline-block;}
+  .eyebrow.center{justify-content:center;}
+  h1,h2,h3{font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--green-deep);}
+  .display{font-size:clamp(2.6rem,6vw,5rem);font-weight:600;}
+  .serif-accent{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:0;}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:.7em;
+    font-family:var(--display);font-weight:600;font-size:.82rem;letter-spacing:.06em;
+    padding:1.05em 1.9em;border-radius:999px;cursor:pointer;border:1px solid transparent;
+    transition:all .45s var(--ease);position:relative;overflow:hidden;text-transform:uppercase;
+  }
+  .btn .arrow{transition:transform .45s var(--ease);}
+  .btn:hover .arrow{transform:translateX(4px);}
+  .btn-primary{background:var(--orange);color:#fff;box-shadow:0 14px 30px -14px rgba(201,106,58,.7);}
+  .btn-primary:hover{background:#b85c2f;transform:translateY(-2px);box-shadow:0 20px 40px -16px rgba(201,106,58,.85);}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55);}
+  .btn-ghost:hover{background:rgba(255,255,255,.12);border-color:#fff;}
+  .btn-dark{background:var(--green-deep);color:var(--cream);}
+  .btn-dark:hover{background:var(--green-darker);transform:translateY(-2px);}
+  .btn-line{background:transparent;color:var(--green-deep);border-color:var(--sage);}
+  .btn-line:hover{background:var(--sage);color:#fff;}
+  .link-arrow{display:inline-flex;align-items:center;gap:.55em;font-weight:600;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green-deep);transition:gap .4s var(--ease);}
+  .link-arrow .dot{width:34px;height:34px;border-radius:50%;border:1px solid var(--sage);display:grid;place-items:center;transition:all .4s var(--ease);}
+  .link-arrow:hover{gap:.9em;}
+  .link-arrow:hover .dot{background:var(--orange);border-color:var(--orange);color:#fff;}
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    transition:background .5s var(--ease),box-shadow .5s var(--ease),padding .5s var(--ease),backdrop-filter .5s var(--ease);
+    padding:1.4rem 0;
+  }
+  header .wrap{display:flex;align-items:center;justify-content:space-between;}
+  header.scrolled{
+    background:rgba(252,252,252,.82);backdrop-filter:blur(16px) saturate(1.3);
+    -webkit-backdrop-filter:blur(16px) saturate(1.3);
+    box-shadow:0 1px 0 var(--line);padding:.85rem 0;
+  }
+  .logo{display:flex;align-items:center;gap:.95rem;color:#fff;transition:color .5s var(--ease);}
+  header.scrolled .logo{color:var(--green-deep);}
+  .logo-img{height:44px;width:auto;transition:height .5s var(--ease),filter .5s var(--ease);}
+  header.scrolled .logo-img{height:38px;}
+  .logo:hover .logo-img{transform:scale(1.02);}
+  /* keep wordmark readable over dark hero video */
+  header:not(.scrolled) .logo-img{filter:drop-shadow(0 2px 8px rgba(0,0,0,.35));}
+  .logo-txt{line-height:1.2;padding-left:.95rem;border-left:1px solid currentColor;opacity:.85;}
+  .logo-txt span{display:block;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;font-weight:600;max-width:8ch;}
+  @media (max-width:560px){.logo-txt{display:none;}}
+  nav.main{display:flex;align-items:center;gap:2.2rem;}
+  nav.main a.navlink{font-size:.82rem;font-weight:500;letter-spacing:.04em;color:rgba(255,255,255,.92);position:relative;transition:color .4s var(--ease);}
+  header.scrolled nav.main a.navlink{color:var(--charcoal);}
+  nav.main a.navlink::after{content:"";position:absolute;left:0;bottom:-6px;height:1.5px;width:0;background:var(--orange);transition:width .4s var(--ease);}
+  nav.main a.navlink:hover::after{width:100%;}
+  .header-cta{display:flex;align-items:center;gap:1.4rem;}
+  .header-cta .btn{padding:.8em 1.5em;}
+  header:not(.scrolled) .header-cta .mini{background:#fff;color:var(--green-deep);}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;}
+  .burger span{width:24px;height:2px;background:#fff;transition:.4s;}
+  header.scrolled .burger span{background:var(--green-deep);}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:var(--green-darker);}
+  .hero-media{position:absolute;inset:0;z-index:0;}
+  .hero-media video,.hero-media img{width:100%;height:100%;object-fit:cover;}
+  .hero-media::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(95deg,rgba(34,42,24,.86) 0%,rgba(34,42,24,.55) 38%,rgba(34,42,24,.12) 70%,rgba(34,42,24,.35) 100%);
+  }
+  .hero-content{position:relative;z-index:2;color:#fff;padding:9rem 0 6rem;width:min(1240px,92vw);margin:0 auto;}
+  .hero-content .eyebrow{color:#fff;}
+  .hero-content .eyebrow::before{background:var(--orange-soft);}
+  .hero h1{color:#fff;max-width:14ch;margin:1.6rem 0 .4rem;font-size:clamp(2.8rem,6.6vw,5.4rem);}
+  .hero h1 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--orange-soft);letter-spacing:0;}
+  .hero p.lead{max-width:46ch;font-size:clamp(1.02rem,1.4vw,1.18rem);color:rgba(255,255,255,.9);font-weight:300;margin-bottom:2.4rem;line-height:1.7;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:1rem;}
+  .hero-stats{display:flex;gap:2.6rem;margin-top:3.4rem;flex-wrap:wrap;}
+  .hero-stats .stat b{font-size:1.9rem;font-weight:600;color:#fff;display:block;line-height:1;}
+  .hero-stats .stat span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);}
+  .hero-stats .stat b em{font-family:var(--serif);font-style:italic;color:var(--orange-soft);}
+  .scroll-cue{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:3;color:rgba(255,255,255,.8);font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:.7rem;}
+  .scroll-cue .bar{width:1px;height:46px;background:linear-gradient(rgba(255,255,255,.7),transparent);position:relative;overflow:hidden;}
+  .scroll-cue .bar::after{content:"";position:absolute;top:-46px;left:0;width:1px;height:46px;background:var(--orange-soft);animation:cue 2.2s var(--ease) infinite;}
+  @keyframes cue{0%{top:-46px}60%{top:46px}100%{top:46px}}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease);}
+  .reveal.in{opacity:1;transform:none;}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}.reveal.d5{transition-delay:.4s}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;}}
+
+  /* ---------- section frame ---------- */
+  section{position:relative;}
+  .pad{padding:7rem 0;}
+  .pad-lg{padding:9rem 0;}
+  .sec-head{max-width:620px;margin-bottom:3.4rem;}
+  .sec-head.center{margin-inline:auto;text-align:center;}
+  .sec-head h2{font-size:clamp(2rem,3.6vw,3rem);margin:1.2rem 0 1rem;}
+  .sec-head p{color:var(--charcoal-soft);font-weight:300;font-size:1.05rem;}
+
+  /* ---------- services ---------- */
+  .services{background:var(--cream);}
+  .svc-top{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem;}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+  .svc-card{
+    background:var(--white-warm);border:1px solid var(--line);border-radius:22px;padding:2.4rem 2.1rem;
+    position:relative;overflow:hidden;transition:transform .55s var(--ease),box-shadow .55s var(--ease),border-color .55s var(--ease);
+    min-height:300px;display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .svc-card::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--orange);transition:width .6s var(--ease);}
+  .svc-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lift);border-color:transparent;}
+  .svc-card:hover::before{width:100%;}
+  .svc-num{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--orange);}
+  .svc-card h3{font-size:1.5rem;margin:1.6rem 0 .8rem;transition:color .4s var(--ease);}
+  .svc-card p{color:var(--charcoal-soft);font-size:.94rem;font-weight:300;line-height:1.65;}
+  .svc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:1.8rem;}
+  .svc-tag{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sage-deep);font-weight:600;}
+  .svc-plus{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--green-deep);transition:all .45s var(--ease);}
+  .svc-card:hover .svc-plus{background:var(--green-deep);border-color:var(--green-deep);color:var(--cream);transform:rotate(90deg);}
+
+  /* ---------- experience band ---------- */
+  .exp{background:var(--green-deep);color:var(--cream);overflow:hidden;}
+  .exp .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:5rem;align-items:center;}
+  .exp .figure{position:relative;border-radius:24px;overflow:hidden;height:540px;box-shadow:var(--shadow-soft);}
+  .exp .figure img{width:100%;height:118%;object-fit:cover;will-change:transform;}
+  .exp .figure .badge{
+    position:absolute;left:1.6rem;bottom:1.6rem;background:rgba(252,252,252,.94);color:var(--green-deep);
+    border-radius:16px;padding:1.1rem 1.4rem;backdrop-filter:blur(6px);box-shadow:var(--shadow-soft);
+  }
+  .exp .figure .badge b{font-size:1.4rem;font-weight:600;display:block;line-height:1;}
+  .exp .figure .badge span{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sage-deep);}
+  .exp h2{color:#fff;font-size:clamp(2rem,3.4vw,3rem);margin:1.2rem 0 1.4rem;}
+  .exp h2 em{font-family:var(--serif);font-style:italic;color:var(--orange-soft);}
+  .exp .big-num{font-family:var(--serif);font-style:italic;font-size:clamp(5rem,11vw,9rem);line-height:.8;color:var(--orange-soft);font-weight:500;}
+  .exp p{color:rgba(252,252,252,.82);font-weight:300;font-size:1.05rem;max-width:46ch;margin-bottom:1.4rem;}
+  .exp .eyebrow{color:var(--orange-soft);}
+  .exp .eyebrow::before{background:var(--orange-soft);}
+  .exp-points{display:flex;gap:2.4rem;margin-top:2.2rem;flex-wrap:wrap;}
+  .exp-points .p b{display:block;font-size:1.5rem;color:#fff;font-weight:600;}
+  .exp-points .p span{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(252,252,252,.65);}
+
+  /* ---------- alternating ---------- */
+  .feature{padding:6rem 0;}
+  .feature .wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+  .feature.flip .media{order:2;}
+  .feature .media{position:relative;border-radius:26px;overflow:hidden;height:560px;box-shadow:var(--shadow-soft);}
+  .feature .media img{width:100%;height:120%;object-fit:cover;will-change:transform;transition:transform 1.2s var(--ease);}
+  .feature .media .tag-float{
+    position:absolute;top:1.4rem;left:1.4rem;background:rgba(252,252,252,.92);backdrop-filter:blur(6px);
+    border-radius:999px;padding:.6em 1.2em;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--green-deep);
+  }
+  .feature .copy h2{font-size:clamp(1.9rem,3.2vw,2.7rem);margin:1.2rem 0 1.2rem;}
+  .feature .copy h2 em{font-family:var(--serif);font-style:italic;color:var(--orange);}
+  .feature .copy p{color:var(--charcoal-soft);font-weight:300;font-size:1.05rem;margin-bottom:1.4rem;line-height:1.75;}
+  .feature ul.benefits{list-style:none;margin:1.6rem 0 2rem;display:grid;gap:.8rem;}
+  .feature ul.benefits li{display:flex;align-items:flex-start;gap:.8rem;font-size:.96rem;color:var(--charcoal);font-weight:400;}
+  .feature ul.benefits li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sage);margin-top:.55em;flex:none;}
+
+  /* ---------- promos ---------- */
+  .promos{background:var(--cream-deep);}
+  .promo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+  .promo-card{
+    background:var(--white-warm);border-radius:22px;padding:2.2rem;border:1px solid var(--line);position:relative;overflow:hidden;
+    transition:transform .55s var(--ease),box-shadow .55s var(--ease);display:flex;flex-direction:column;height:100%;
+  }
+  .promo-card:hover{transform:translateY(-7px);box-shadow:var(--shadow-lift);}
+  .promo-card .ribbon{align-self:flex-start;background:var(--orange);color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.5em 1em;border-radius:999px;}
+  .promo-card h3{font-size:1.45rem;margin:1.4rem 0 .6rem;}
+  .promo-card .pdesc{color:var(--charcoal-soft);font-weight:300;font-size:.94rem;flex:1;}
+  .promo-card .price{display:flex;align-items:baseline;gap:.7rem;margin:1.4rem 0 1.4rem;}
+  .promo-card .price .now{font-size:1.8rem;font-weight:600;color:var(--green-deep);}
+  .promo-card .price .was{font-size:1rem;color:var(--charcoal-soft);text-decoration:line-through;opacity:.7;}
+  .promo-card .valid{font-size:.72rem;color:var(--sage-deep);letter-spacing:.08em;margin-top:.4rem;}
+
+  /* ---------- home care ---------- */
+  .care{background:var(--white-warm);}
+  .care .wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+  .care .media{border-radius:26px;overflow:hidden;height:520px;box-shadow:var(--shadow-soft);position:relative;}
+  .care .media img{width:100%;height:118%;object-fit:cover;will-change:transform;}
+  .care h2{font-size:clamp(1.9rem,3.2vw,2.7rem);margin:1.2rem 0 1.2rem;}
+  .care h2 em{font-family:var(--serif);font-style:italic;color:var(--orange);}
+  .care p{color:var(--charcoal-soft);font-weight:300;font-size:1.05rem;margin-bottom:1.6rem;line-height:1.75;}
+  .care-feats{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1.8rem 0 2.2rem;}
+  .care-feats .cf{padding:1.2rem 1.3rem;border:1px solid var(--line);border-radius:16px;transition:border-color .4s var(--ease),background .4s var(--ease);}
+  .care-feats .cf:hover{border-color:var(--sage);background:var(--cream);}
+  .care-feats .cf b{display:block;font-weight:600;font-size:.98rem;color:var(--green-deep);margin-bottom:.2rem;}
+  .care-feats .cf span{font-size:.86rem;color:var(--charcoal-soft);font-weight:300;}
+
+  /* ---------- reservar cta band ---------- */
+  .cta-band{background:var(--sage);color:#fff;text-align:center;}
+  .cta-band h2{color:#fff;font-size:clamp(2rem,4vw,3.4rem);max-width:18ch;margin:1.2rem auto 1.4rem;}
+  .cta-band h2 em{font-family:var(--serif);font-style:italic;}
+  .cta-band p{color:rgba(255,255,255,.9);font-weight:300;max-width:46ch;margin:0 auto 2.2rem;font-size:1.08rem;}
+  .cta-band .eyebrow{color:#fff;}
+  .cta-band .eyebrow::before,.cta-band .eyebrow.center::after{background:#fff;}
+  .cta-band .btn-primary{background:#fff;color:var(--green-deep);}
+  .cta-band .btn-primary:hover{background:var(--cream);}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--green-darker);color:rgba(252,252,252,.78);padding:5.5rem 0 2.5rem;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:3rem;padding-bottom:3.5rem;border-bottom:1px solid rgba(252,252,252,.12);}
+  footer .logo{color:#fff;margin-bottom:1.4rem;}
+  footer .foot-logo .logo-img{height:64px;}
+  footer .foot-about p{font-weight:300;font-size:.94rem;max-width:34ch;line-height:1.7;}
+  footer h4{color:#fff;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:1.4rem;font-weight:600;}
+  footer ul{list-style:none;display:grid;gap:.7rem;}
+  footer ul li{font-size:.92rem;font-weight:300;}
+  footer ul li a{transition:color .3s;}
+  footer ul li a:hover{color:var(--orange-soft);}
+  .hours-row{display:flex;justify-content:space-between;gap:1rem;font-size:.9rem;font-weight:300;padding:.35rem 0;border-bottom:1px dashed rgba(252,252,252,.1);}
+  .hours-row b{color:#fff;font-weight:500;}
+  .ig-btn{display:inline-flex;align-items:center;gap:.6rem;margin-top:1rem;background:rgba(252,252,252,.08);padding:.7em 1.2em;border-radius:999px;font-size:.85rem;transition:background .4s;}
+  .ig-btn:hover{background:var(--orange);color:#fff;}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;flex-wrap:wrap;gap:1rem;font-size:.78rem;font-weight:300;color:rgba(252,252,252,.55);}
+  .foot-bottom .creds{display:flex;gap:1.5rem;}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .svc-grid{grid-template-columns:repeat(2,1fr);}
+    .promo-grid{grid-template-columns:1fr;}
+    .exp .wrap,.feature .wrap,.care .wrap{grid-template-columns:1fr;gap:2.6rem;}
+    .feature.flip .media{order:0;}
+    .exp .figure,.feature .media,.care .media{height:420px;}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:2.4rem;}
+    nav.main,.header-cta .btn:not(.mini){display:none;}
+    .burger{display:flex;}
+  }
+  @media (max-width:620px){
+    .svc-grid{grid-template-columns:1fr;}
+    .care-feats{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+    .pad,.pad-lg{padding:5rem 0;}
+    .hero-stats{gap:1.6rem;}
+    .header-cta .mini{display:none;}
+    .burger{display:flex;}
+  }
+
+  /* mobile menu */
+  .mobile-menu{position:fixed;inset:0;z-index:70;background:var(--green-deep);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.8rem;transform:translateY(-100%);transition:transform .6s var(--ease);}
+  .mobile-menu.open{transform:none;}
+  .mobile-menu a{color:#fff;font-size:1.5rem;font-weight:500;}
+  .mobile-menu .close{position:absolute;top:1.6rem;right:1.6rem;color:#fff;font-size:2rem;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="header">
+  <div class="wrap">
+    <a href="#inicio" class="logo" aria-label="Clínica Estética Lucrecia Michaud">
+      <img src="uploads/lm-logo.png" alt="Lucrecia Michaud" class="logo-img" />
+      <span class="logo-txt"><span>Clínica Estética · Vitacura</span></span>
+    </a>
+    <nav class="main">
+      <a href="#servicios" class="navlink">Tratamientos</a>
+      <a href="#experiencia" class="navlink">La Clínica</a>
+      <a href="#promociones" class="navlink">Promociones</a>
+      <a href="#cuidado" class="navlink">Cuidado en Casa</a>
+      <a href="#contacto" class="navlink">Contacto</a>
+    </nav>
+    <div class="header-cta">
+      <a href="#contacto" class="btn btn-primary mini">Reservar hora</a>
+      <div class="burger" id="burger" aria-label="Menú"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <span class="close" id="menuClose">&times;</span>
+  <a href="#servicios">Tratamientos</a>
+  <a href="#experiencia">La Clínica</a>
+  <a href="#promociones">Promociones</a>
+  <a href="#cuidado">Cuidado en Casa</a>
+  <a href="#contacto">Contacto</a>
+  <a href="#contacto" class="btn btn-primary" style="margin-top:1rem;">Reservar hora</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio" data-screen-label="Hero">
+  <div class="hero-media">
+    <video autoplay muted loop playsinline poster="uploads/lucrecia-michaud-hero-clinica-4k.png">
+      <source src="uploads/kling_20260603_作品_Animate_th_571_0.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="hero-content">
+    <span class="eyebrow reveal">Clínica Estética · Vitacura</span>
+    <h1 class="reveal d1">Belleza natural,<br /><em>cuidada de cerca</em></h1>
+    <p class="lead reveal d2">Más de 45 años acompañando la belleza y el bienestar de cada mujer. Tratamientos faciales, corporales y de avanzada en un espacio cálido, profesional y a tu medida.</p>
+    <div class="hero-actions reveal d3">
+      <a href="#contacto" class="btn btn-primary">Reservar hora <span class="arrow">→</span></a>
+      <a href="#servicios" class="btn btn-ghost">Ver tratamientos</a>
+    </div>
+    <div class="hero-stats reveal d4">
+      <div class="stat"><b><em>45</em>+</b><span>Años de experiencia</span></div>
+      <div class="stat"><b>+12mil</b><span>Pacientes acompañadas</span></div>
+      <div class="stat"><b>5★</b><span>Atención personalizada</span></div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Descubre</span><span class="bar"></span></div>
+</section>
+
+<!-- ============ SERVICIOS ============ -->
+<section class="services pad" id="servicios">
+  <div class="wrap">
+    <div class="svc-top">
+      <div class="sec-head" style="margin-bottom:0;">
+        <span class="eyebrow reveal">Tratamientos destacados</span>
+        <h2 class="reveal d1">Tecnología de avanzada,<br /><span class="serif-accent">manos expertas</span></h2>
+      </div>
+      <a href="#contacto" class="link-arrow reveal d2">Ver todos<span class="dot">→</span></a>
+    </div>
+    <div class="svc-grid">
+      <article class="svc-card reveal">
+        <div><span class="svc-num">01</span><h3>Facial &amp; HIFU</h3><p>Lifting sin cirugía, limpiezas profundas y rejuvenecimiento con ultrasonido focalizado para una piel firme y luminosa.</p></div>
+        <div class="svc-foot"><span class="svc-tag">Rostro</span><span class="svc-plus">+</span></div>
+      </article>
+      <article class="svc-card reveal d1">
+        <div><span class="svc-num">02</span><h3>Corporal Reductivo</h3><p>Modelado corporal, reducción de medidas y firmeza con protocolos combinados de radiofrecuencia y vacumterapia.</p></div>
+        <div class="svc-foot"><span class="svc-tag">Cuerpo</span><span class="svc-plus">+</span></div>
+      </article>
+      <article class="svc-card reveal d2">
+        <div><span class="svc-num">03</span><h3>Depilación Láser</h3><p>Depilación definitiva segura y eficaz para todo tipo de piel, con tecnología de última generación y mínima molestia.</p></div>
+        <div class="svc-foot"><span class="svc-tag">Láser</span><span class="svc-plus">+</span></div>
+      </article>
+      <article class="svc-card reveal d3">
+        <div><span class="svc-num">04</span><h3>Micropigmentación</h3><p>Cejas, labios y delineado de aspecto natural. Realzamos tus rasgos con técnicas de precisión y resultados duraderos.</p></div>
+        <div class="svc-foot"><span class="svc-tag">Realce</span><span class="svc-plus">+</span></div>
+      </article>
+      <article class="svc-card reveal d4">
+        <div><span class="svc-num">05</span><h3>Masajes</h3><p>Drenaje linfático, relajación y masajes terapéuticos para reconectar cuerpo y mente en un entorno de calma.</p></div>
+        <div class="svc-foot"><span class="svc-tag">Bienestar</span><span class="svc-plus">+</span></div>
+      </article>
+      <article class="svc-card reveal d5" style="background:var(--green-deep);border-color:transparent;">
+        <div><span class="svc-num" style="color:var(--orange-soft);">·</span><h3 style="color:#fff;">¿No sabes por dónde empezar?</h3><p style="color:rgba(252,252,252,.8);">Agenda una evaluación personalizada y diseñamos un plan a tu medida.</p></div>
+        <div class="svc-foot"><a href="#contacto" class="btn btn-primary" style="padding:.7em 1.3em;">Agendar evaluación</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCIA 45+ ============ -->
+<section class="exp pad-lg" id="experiencia">
+  <div class="wrap">
+    <div class="figure reveal">
+      <img src="uploads/lucrecia-michaud-hero-clinica-4k.png" alt="Recepción de la clínica" data-parallax="0.12" />
+      <div class="badge"><b>Vitacura</b><span>Santiago · Chile</span></div>
+    </div>
+    <div class="copy">
+      <span class="eyebrow reveal">Nuestra historia</span>
+      <div class="big-num reveal d1">45+</div>
+      <h2 class="reveal d1">Años perfeccionando el arte del <em>cuidado estético</em></h2>
+      <p class="reveal d2">Lo que comenzó como una vocación por realzar la belleza natural se ha convertido en una clínica de referencia en Vitacura. Cada tratamiento nace de la experiencia, la cercanía y la confianza que construimos con cada paciente.</p>
+      <p class="reveal d2">Combinamos tecnología de avanzada con un trato humano y personalizado, porque creemos que sentirse bien empieza por sentirse cuidada.</p>
+      <div class="exp-points reveal d3">
+        <div class="p"><b>Personalizado</b><span>Plan a tu medida</span></div>
+        <div class="p"><b>Profesional</b><span>Equipo especializado</span></div>
+        <div class="p"><b>Cálido</b><span>Espacio de bienestar</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURE: FACIAL/HIFU ============ -->
+<section class="feature" id="facial">
+  <div class="wrap">
+    <div class="media reveal">
+      <img src="uploads/lucrecia-michaud-facial-hifu-4k.png" alt="Tratamiento facial HIFU" data-parallax="0.1" />
+      <span class="tag-float">Facial · HIFU</span>
+    </div>
+    <div class="copy">
+      <span class="eyebrow reveal">Rostro</span>
+      <h2 class="reveal d1">Rejuvenecimiento facial <em>sin pasar por pabellón</em></h2>
+      <p class="reveal d2">El HIFU estimula el colágeno en profundidad para un efecto lifting natural y progresivo. Lo combinamos con limpiezas, hidratación y protocolos antiedad pensados para tu tipo de piel.</p>
+      <ul class="benefits reveal d2">
+        <li>Lifting y reafirmación sin cirugía ni tiempos de recuperación</li>
+        <li>Estimulación natural de colágeno y elastina</li>
+        <li>Resultados visibles y duraderos</li>
+      </ul>
+      <a href="#contacto" class="link-arrow reveal d3">Reservar tratamiento facial<span class="dot">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURE: CORPORAL ============ -->
+<section class="feature flip" id="corporal">
+  <div class="wrap">
+    <div class="media reveal">
+      <img src="uploads/lucrecia-michaud-corporal-reductivo-4k.png" alt="Tratamiento corporal reductivo" data-parallax="0.1" />
+      <span class="tag-float">Corporal · Reductivo</span>
+    </div>
+    <div class="copy">
+      <span class="eyebrow reveal">Cuerpo</span>
+      <h2 class="reveal d1">Modela tu silueta con <em>protocolos a medida</em></h2>
+      <p class="reveal d2">Reducción de medidas, firmeza y combate de la celulitis con tecnología que se adapta a tus objetivos. Diseñamos un plan corporal completo, evaluando cada zona y avanzando a tu ritmo.</p>
+      <ul class="benefits reveal d2">
+        <li>Radiofrecuencia, vacumterapia y modelado</li>
+        <li>Reducción de medidas y mejora de la textura</li>
+        <li>Acompañamiento y seguimiento personalizado</li>
+      </ul>
+      <a href="#contacto" class="link-arrow reveal d3">Reservar tratamiento corporal<span class="dot">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURE: DEPILACION ============ -->
+<section class="feature" id="depilacion">
+  <div class="wrap">
+    <div class="media reveal">
+      <img src="uploads/lucrecia-michaud-depilacion-laser-4k.png" alt="Depilación láser" data-parallax="0.1" />
+      <span class="tag-float">Depilación · Láser</span>
+    </div>
+    <div class="copy">
+      <span class="eyebrow reveal">Láser</span>
+      <h2 class="reveal d1">Piel suave, <em>sin pensar en la depilación</em></h2>
+      <p class="reveal d2">Depilación láser definitiva, segura y eficaz para todo tipo de piel y fototipo. Tecnología de última generación con sistemas de enfriamiento para una experiencia cómoda en cada sesión.</p>
+      <ul class="benefits reveal d2">
+        <li>Apta para todo tipo de piel y todo el año</li>
+        <li>Sesiones rápidas y prácticamente indoloras</li>
+        <li>Resultados progresivos y duraderos</li>
+      </ul>
+      <a href="#contacto" class="link-arrow reveal d3">Reservar depilación láser<span class="dot">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROMOCIONES ============ -->
+<section class="promos pad" id="promociones">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow center reveal">Promociones del mes</span>
+      <h2 class="reveal d1">Cuidarte también es <span class="serif-accent">una buena decisión</span></h2>
+      <p class="reveal d2">Packs y precios especiales por tiempo limitado. Consulta condiciones al reservar.</p>
+    </div>
+    <div class="promo-grid" id="promoGrid"><!-- promos rendered from JS array below --></div>
+    <p class="reveal" style="text-align:center;margin-top:2rem;font-size:.8rem;color:var(--charcoal-soft);">* Promociones válidas hasta agotar cupos. No acumulables con otros descuentos.</p>
+  </div>
+</section>
+
+<!-- ============ CUIDADO EN CASA ============ -->
+<section class="care pad" id="cuidado">
+  <div class="wrap">
+    <div class="copy">
+      <span class="eyebrow reveal">Cuidado en casa</span>
+      <h2 class="reveal d1">Extiende los resultados <em>todos los días</em></h2>
+      <p class="reveal d2">Una selección curada de productos profesionales para que el cuidado de tu clínica continúe en casa. Cosmética de tratamiento, recomendada y guiada por nuestro equipo según tu piel.</p>
+      <div class="care-feats reveal d2">
+        <div class="cf"><b>Rutinas guiadas</b><span>Te enseñamos a usar cada producto</span></div>
+        <div class="cf"><b>Activos profesionales</b><span>Fórmulas de tratamiento real</span></div>
+        <div class="cf"><b>Para tu piel</b><span>Selección según tu diagnóstico</span></div>
+        <div class="cf"><b>Resultados continuos</b><span>Mantén el efecto entre sesiones</span></div>
+      </div>
+      <a href="#contacto" class="btn btn-dark reveal d3">Consultar productos <span class="arrow">→</span></a>
+    </div>
+    <div class="media reveal d1">
+      <img src="uploads/lucrecia-michaud-cuidado-en-casa-4k.png" alt="Productos de cuidado en casa" data-parallax="0.1" />
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BAND ============ -->
+<section class="cta-band pad-lg" id="contacto">
+  <div class="wrap">
+    <span class="eyebrow center reveal">Reserva tu hora</span>
+    <h2 class="reveal d1">Tu mejor versión <em>empieza con una visita</em></h2>
+    <p class="reveal d2">Agenda una evaluación personalizada en nuestra clínica de Vitacura. Te esperamos para diseñar juntas tu plan de belleza y bienestar.</p>
+    <div class="hero-actions reveal d3" style="justify-content:center;">
+      <a href="https://wa.me/56900000000" class="btn btn-primary">Reservar por WhatsApp <span class="arrow">→</span></a>
+      <a href="tel:+56222000000" class="btn btn-ghost" style="border-color:rgba(255,255,255,.6);">Llamar a la clínica</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <div class="logo foot-logo">
+          <img src="uploads/lm-logo.png" alt="Lucrecia Michaud" class="logo-img" />
+        </div>
+        <p>Más de 45 años cuidando la belleza natural y el bienestar de cada paciente en Vitacura, Santiago.</p>
+        <a href="https://instagram.com" class="ig-btn" target="_blank" rel="noopener">◎ &nbsp;@lucreciamichaud</a>
+      </div>
+      <div>
+        <h4>Tratamientos</h4>
+        <ul>
+          <li><a href="#facial">Facial &amp; HIFU</a></li>
+          <li><a href="#corporal">Corporal Reductivo</a></li>
+          <li><a href="#depilacion">Depilación Láser</a></li>
+          <li><a href="#servicios">Micropigmentación</a></li>
+          <li><a href="#servicios">Masajes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Horarios</h4>
+        <div class="hours-row"><span>Lun – Vie</span><b>09:00 – 19:00</b></div>
+        <div class="hours-row"><span>Sábado</span><b>10:00 – 14:00</b></div>
+        <div class="hours-row" style="border:none;"><span>Domingo</span><b>Cerrado</b></div>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li>Av. Vitacura 9910</li>
+          <li>Vitacura, Santiago</li>
+          <li><a href="tel:+56222000000">+56 2 2200 0000</a></li>
+          <li><a href="https://wa.me/56900000000">+56 9 0000 0000</a></li>
+          <li><a href="mailto:hola@lucreciamichaud.cl">hola@lucreciamichaud.cl</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Clínica Estética Lucrecia Michaud · Vitacura</span>
+      <div class="creds"><a href="#inicio">Volver arriba ↑</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------- promociones (editable) ---------- */
+const PROMOS = [
+  { ribbon:"−30%", title:"Pack Facial Luminosidad", desc:"4 sesiones de limpieza profunda + hidratación + un HIFU de regalo.", now:"$159.000", was:"$229.000", valid:"Válido durante junio" },
+  { ribbon:"2x1", title:"Depilación Láser Verano", desc:"Lleva dos zonas grandes y paga solo una en tu primera sesión.", now:"$45.000", was:"$90.000", valid:"Cupos limitados" },
+  { ribbon:"Nuevo", title:"Plan Corporal Modelador", desc:"8 sesiones de radiofrecuencia + vacumterapia con evaluación inicial gratis.", now:"$289.000", was:"$360.000", valid:"Solo este mes" },
+];
+const grid = document.getElementById('promoGrid');
+grid.innerHTML = PROMOS.map((p,i)=>`
+  <article class="promo-card reveal d${i}">
+    <span class="ribbon">${p.ribbon}</span>
+    <h3>${p.title}</h3>
+    <p class="pdesc">${p.desc}</p>
+    <div class="price"><span class="now">${p.now}</span><span class="was">${p.was}</span></div>
+    <a href="#contacto" class="btn btn-line" style="align-self:flex-start;">Reservar promo <span class="arrow">→</span></a>
+    <span class="valid">${p.valid}</span>
+  </article>`).join('');
+
+/* ---------- sticky header ---------- */
+const header = document.getElementById('header');
+const onScroll = () => {
+  header.classList.toggle('scrolled', window.scrollY > 40);
+  /* parallax */
+  document.querySelectorAll('[data-parallax]').forEach(el=>{
+    const r = el.getBoundingClientRect();
+    if(r.bottom < 0 || r.top > window.innerHeight) return;
+    const speed = parseFloat(el.dataset.parallax);
+    const offset = (r.top + r.height/2 - window.innerHeight/2) * -speed;
+    el.style.transform = `translateY(${offset}px)`;
+  });
+};
+let ticking = false;
+window.addEventListener('scroll', ()=>{
+  if(!ticking){ requestAnimationFrame(()=>{ onScroll(); ticking=false; }); ticking=true; }
+}, {passive:true});
+onScroll();
+
+/* ---------- reveal on scroll ---------- */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:0.12, rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- mobile menu ---------- */
+const menu = document.getElementById('mobileMenu');
+document.getElementById('burger').addEventListener('click',()=>menu.classList.add('open'));
+document.getElementById('menuClose').addEventListener('click',()=>menu.classList.remove('open'));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+</script>
+</body>
+</html>
